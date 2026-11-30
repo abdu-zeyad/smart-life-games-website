@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ألعابنا · خمس عوالم من المرح</title><meta name="description" content="اكتشف القط الصياد، بطيخ لاند، تحدي المكعبات، شخبطة ولعبونة، وحمّل الألعاب المتاحة.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: a stack of full-width "worlds", one per game. Hero on top, then five scenes, each with its own animated background, copy on one side and a phone on the other (alternating). Single committed look: every section sets its own colors. */
+:root{
+  color-scheme:dark;
+  --ink:#16122b; --paper:#ffffff; --night:#1a1433; --sun:#ffd166;
+  --display:"Cairo",sans-serif;
+  --body:"Cairo",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+h1,h2{font-family:var(--display);margin:0;line-height:.95;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+
+.inner{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3a2a7a 0%,var(--night) 70%);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 72px);padding-bottom:88px;text-align:center}
+.hero .stars span{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.1;transform:scale(.6)}}
+.hero .kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--sun)}
+.hero h1{font-size:clamp(2.8rem,8vw,6rem);font-weight:700;margin-top:14px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f43,#ff6b8b,#4fc3ff,#7ce38b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{max-width:46ch;margin:18px auto 0;color:#cfc8ee;font-size:1.15rem}
+.icons{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:44px}
+.icons a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:.88rem;color:#e7e2ff}
+.icons .ic{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-size:38px;box-shadow:0 10px 0 rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.icons a:hover .ic,.icons a:focus-visible .ic{transform:translateY(-8px) rotate(-6deg)}
+.icons a:focus-visible{outline:none}
+.icons a:focus-visible span:last-child{text-decoration:underline}
+.scroll-hint{margin-top:44px;font-size:.85rem;color:#9d94c9;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint i{width:22px;height:34px;border:2px solid #9d94c9;border-radius:12px;position:relative}
+.scroll-hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#9d94c9;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{60%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+
+/* ---------- game sections ---------- */
+.game{position:relative;overflow:hidden;min-height:min(100svh,920px);display:flex;align-items:center;padding-block:96px}
+.game .bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.game .inner{display:flex;align-items:center;justify-content:space-between;gap:56px;width:100%}
+.game:nth-of-type(odd) .inner{flex-direction:row-reverse}
+.copy{flex:1 1 0;min-width:0;max-width:520px;display:flex;flex-direction:column;gap:18px}
+.count{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;opacity:.85}
+.game h2{font-size:clamp(3rem,9vw,6.4rem);font-weight:700;letter-spacing:-.01em}
+.tagline{font-size:1.2rem;max-width:40ch;opacity:.95}
+.feats{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.feats li{padding:7px 14px;border-radius:999px;font-weight:600;font-size:.88rem;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.store{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:14px;background:#0d0b16;color:#fff;text-decoration:none;min-width:178px;box-shadow:0 6px 0 rgba(0,0,0,.28);transition:transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .2s}
+.store:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.28)}
+.store:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.store:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.store svg{width:26px;height:26px;flex:none}
+.store small{display:block;font-size:.66rem;opacity:.8;letter-spacing:.02em;line-height:1.1}
+.store b{display:block;font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.1}
+body.is-ios .store.play, body.is-android .store.apple{opacity:.85}
+body.is-android .stores .play{order:-1}
+.yours{font-size:.82rem;opacity:.8}
+
+/* phone */
+.phone{flex:none;width:min(290px,68vw);aspect-ratio:9/19;background:#0d0b16;border-radius:44px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.08);position:relative;transform:rotate(var(--tilt,4deg));transition:transform .5s}
+.game:nth-of-type(odd) .phone{--tilt:-4deg}
+.phone:hover{--tilt:0deg}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:84px;height:24px;margin-left:-42px;background:#0d0b16;border-radius:20px;z-index:3}
+.screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden}
+
+@media (max-width:820px){
+  .game{min-height:auto;padding-block:72px}
+  .game .inner,.game:nth-of-type(odd) .inner{flex-direction:column;gap:44px;text-align:left}
+  .copy{max-width:none;width:100%}
+}
+
+/* ===== 1. CAT ===== */
+.g-cat{background:linear-gradient(160deg,#ffb35c 0%,#ff7a45 100%);color:#3b1600}
+.g-cat .feats li{background:rgba(255,255,255,.35)}
+.paw{position:absolute;bottom:-60px;font-size:var(--s);opacity:.22;animation:floatUp var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes floatUp{to{transform:translateY(calc(-100vh - 200px)) rotate(var(--rot))}}
+.yarn{position:absolute;bottom:6%;left:-120px;width:90px;height:90px;border-radius:50%;background:repeating-linear-gradient(35deg,#e84393 0 6px,#fd79a8 6px 12px);box-shadow:inset -10px -10px 0 rgba(0,0,0,.12);animation:roll 14s linear infinite}
+@keyframes roll{to{left:110%;transform:rotate(1080deg)}}
+.cat-screen{background:linear-gradient(#fff3e0,#ffd8b0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.cat-screen .big{font-size:110px;animation:hop 1.4s ease-in-out infinite;line-height:1}
+@keyframes hop{50%{transform:translateY(-16px) scale(1.05,.95)}}
+.cat-screen .hearts{display:flex;gap:6px;font-size:20px}
+.cat-screen .bar{width:70%;height:12px;border-radius:6px;background:#ffe0c2;overflow:hidden}
+.cat-screen .bar i{display:block;height:100%;width:70%;background:#ff7a45;border-radius:6px;animation:fill 3s ease-in-out infinite alternate}
+@keyframes fill{from{width:30%}to{width:90%}}
+
+/* ===== 2. WATERMELON ===== */
+.g-melon{background:radial-gradient(ellipse at 70% 30%,#3ccf7a 0%,#13824a 70%);color:#fff}
+.slice{position:absolute;top:-80px;width:var(--w);height:calc(var(--w) / 2);background:#ff4d6d;border-radius:0 0 var(--w) var(--w);border:7px solid #6ee38f;border-top:none;box-shadow:inset 0 -4px 0 #fff4;animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
+.slice::after{content:"";position:absolute;inset:18% 22% auto;height:30%;background:radial-gradient(circle,#2b1a1a 2px,transparent 3px) 0 0/16px 12px}
+@keyframes fall{to{transform:translateY(calc(100vh + 200px)) rotate(var(--rot))}}
+.melon-screen{background:linear-gradient(#fffbe6,#ffe9c2);position:relative}
+.jar{position:absolute;left:10%;right:10%;bottom:9%;top:28%;border:5px solid #c49a6c;border-top:none;border-radius:0 0 22px 22px}
+.fruit{position:absolute;border-radius:50%;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12)}
+.drop{animation:dropIn 2.4s cubic-bezier(.5,0,.6,1.4) infinite}
+@keyframes dropIn{0%{transform:translateY(-150px)}40%,100%{transform:translateY(0)}}
+.melon-screen .score{position:absolute;top:13%;width:100%;text-align:center;font:700 26px var(--display);color:#13824a}
+
+/* ===== 3. COLOR BLOCK ===== */
+.g-block{background:#1e2a78;color:#fff}
+.cells{position:absolute;inset:-2px;display:grid;grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;gap:4px}
+.cells span{border-radius:10px;background:rgba(255,255,255,.04);transition:background-color 1.4s ease}
+.cells span.lit{transition:background-color .15s ease}
+.block-screen{background:#141c55;padding:22% 10% 12%;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;align-content:start}
+.block-screen i{aspect-ratio:1;border-radius:6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.block-screen .piece{grid-column:span 6;display:flex;justify-content:center;gap:5px;margin-top:22px}
+.block-screen .piece i{width:16%;background:#ffd166;animation:wobble 1.2s ease-in-out infinite}
+@keyframes wobble{50%{transform:translateY(-6px)}}
+
+/* ===== 4. ONE LINE PUZZLE ===== */
+.g-line{background:#0e1830;color:#fff}
+.g-line svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw var(--d) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes draw{0%{stroke-dashoffset:var(--len)}45%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:calc(var(--len) * -1)}}
+.line-screen{background:#13213f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.line-screen svg{width:80%}
+.line-screen .lvl{font:600 18px var(--display);color:#8fb3ff}
+
+/* ===== 5. TRAIN EMPIRE ===== */
+.g-train{background:linear-gradient(#7fd3ff 0%,#c8eeff 55%,#fff4d6 100%);color:#123049}
+.g-train .feats li{background:rgba(255,255,255,.55)}
+.g-train .store{background:#123049}
+.cloud{position:absolute;height:40px;background:#fff;border-radius:999px;opacity:.9;animation:drift var(--d) linear infinite;animation-delay:var(--dl)}
+.cloud::before{content:"";position:absolute;width:55%;height:180%;left:18%;top:-80%;background:#fff;border-radius:50%}
+@keyframes drift{from{left:-260px}to{left:110%}}
+.hills{position:absolute;left:0;right:0;bottom:0;height:42%}
+.hills svg{width:100%;height:100%;display:block}
+.track{position:absolute;left:0;right:0;bottom:9%;height:14px;background:repeating-linear-gradient(90deg,#7b4a2a 0 10px,transparent 10px 26px);border-top:4px solid #5b6b7a;border-bottom:4px solid #5b6b7a;opacity:.9}
+.train{position:absolute;bottom:calc(9% + 14px);left:-420px;display:flex;align-items:flex-end;gap:4px;animation:choo 16s linear infinite}
+.train .car{width:70px;height:40px;border-radius:8px 8px 4px 4px;position:relative}
+.train .car::before,.train .car::after{content:"";position:absolute;bottom:-9px;width:16px;height:16px;border-radius:50%;background:#2b2b2b;border:3px solid #999}
+.train .car::before{left:8px}.train .car::after{right:8px}
+.train .engine{font-size:60px;line-height:1;transform:scaleX(-1)}
+.smoke{position:absolute;top:-10px;right:20px;width:18px;height:18px;border-radius:50%;background:#fff;opacity:0;animation:puff 1.2s ease-out infinite}
+.smoke:nth-child(2){animation-delay:.4s}.smoke:nth-child(3){animation-delay:.8s}
+@keyframes puff{0%{opacity:.8;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-40px,-60px) scale(2)}}
+@keyframes choo{to{left:110%}}
+.train-screen{background:#bfe9a8;position:relative}
+.train-screen .loop{position:absolute;left:14%;right:14%;top:30%;aspect-ratio:1;border:10px solid #8d6e63;border-radius:50%;outline:3px dashed #fff8;outline-offset:-16px}
+.train-screen .rider{position:absolute;inset:-10px;animation:spin 5s linear infinite}
+.train-screen .rider i{position:absolute;top:-22px;left:50%;margin-left:-16px;font-style:normal;font-size:32px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.train-screen .coins{position:absolute;top:13%;width:100%;text-align:center;font:700 22px var(--display);color:#2f5d1f}
+.train-screen .station{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);font-size:44px}
+
+/* ---------- side dots ---------- */
+.dots{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
+.dots a{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(0,0,0,.25);transition:transform .2s, background .2s;display:block}
+.dots a.on{background:#fff;transform:scale(1.4)}
+.dots a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:820px){.dots{display:none}}
+
+/* ---------- footer ---------- */
+footer{background:var(--night);padding-block:56px calc(56px + env(safe-area-inset-bottom,0px));text-align:center;color:#9d94c9}
+footer b{font-family:var(--display);font-size:1.6rem;color:#fff;display:block;margin-bottom:6px}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{margin:0}.icons .ic{overflow:hidden}.ic img{width:100%;height:100%;object-fit:cover}.game h2{font-size:clamp(2.6rem,6vw,5.3rem);line-height:1.08}.native-name{font-family:var(--body);font-size:1.65rem;line-height:1.5}.real-screen{display:block;width:100%;height:100%;object-fit:contain;background:#16122b}.phone::before{display:none}.cat-preview{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#fff0d2,#ffb35c);color:#3b1600;text-align:center;gap:24px;padding:24px}.cat-preview img{width:90%;border-radius:28px}.cat-preview b{font-family:var(--display);font-size:2rem}.availability{font-weight:700;padding:12px 18px;border-radius:14px;background:#ffffff30;width:fit-content}.g-kitchen{background:linear-gradient(150deg,#b9edff,#fff0c9);color:#123049}.phone{aspect-ratio:9/19}.phone:has(.real-screen){aspect-ratio:9/16}.game .copy{gap:18px}@media(max-width:820px){.game h2{font-size:clamp(2.8rem,12vw,4.5rem)}}
+/* Arabic layout and decorative backgrounds */
+:root{--body:"Cairo",sans-serif}h1{line-height:1.3}h2{direction:ltr;unicode-bidi:isolate}.hero .kicker,.count{letter-spacing:0}.copy{text-align:right}.game h2{line-height:1.15}.dots{right:auto;left:18px}.game .bg{pointer-events:none}.native-name{font-weight:700}.store{min-width:178px}.store small,.store b{text-align:right}.store small{line-height:1.6}.store b{line-height:1.5}.floating-doodle{position:absolute;font-size:var(--size,42px);opacity:.15;animation:driftDoodle var(--duration,16s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}@keyframes driftDoodle{to{transform:translate(35px,-70px) rotate(25deg)}}.g-line .bg{background-image:radial-gradient(#6785bd55 2px,transparent 2px);background-size:55px 55px}.g-line .bg svg{width:100%;height:100%;opacity:.4}.g-kitchen .bg{background:radial-gradient(ellipse at 10% 20%,#ffffff80,transparent 60%)}@media(max-width:820px){.game .inner,.game:nth-of-type(odd) .inner{text-align:right}}
+button,input,select,textarea{font-family:var(--body)}
+</style></head><body>
+
+<!-- Store icons, reused by every button -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.9-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="#34d399" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#60a5fa" d="M17 8.5 13.5 12 3.6 1.8c.2-.1.5-.1.8 0L17 8.5z"/><path fill="#f87171" d="M17 15.5 4.4 22.2c-.3.1-.6.1-.8 0L13.5 12l3.5 3.5z"/><path fill="#fbbf24" d="m20.6 10.5-3.6-2L13.5 12l3.5 3.5 3.6-2c1.1-.6 1.1-2.4 0-3z"/></symbol>
+</svg>
+
+<header class="hero" id="top">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="kicker">ألعاب تصنع لحظات من المرح</div>
+    <h1>خمس ألعاب.<br><em>اختر عالمك المفضّل.</em></h1>
+    <p class="lede">مغامرات وألغاز ملوّنة ودمج فواكه ولمسة من سحر المطبخ. اكتشف خمس ألعاب، لكلّ واحدة عالمها الخاص.</p>
+    <nav class="icons" aria-label="انتقل إلى لعبة"><a href="#cat"><span class="ic"><img src="assets/cat-icon.png" alt="" width="76" height="76"></span><span>Cat Hunter</span></a><a href="#watermelon"><span class="ic"><img src="assets/melon-icon.png" alt="" width="76" height="76"></span><span>Bateekh Land</span></a><a href="#color-block"><span class="ic"><img src="assets/block-icon.png" alt="" width="76" height="76"></span><span>Block Rush</span></a><a href="#one-line"><span class="ic"><img src="assets/line-icon.png" alt="" width="76" height="76"></span><span>Shakhbata</span></a><a href="#kitchen"><span class="ic"><img src="assets/kitchen-icon.png" alt="" width="76" height="76"></span><span>Laabouna</span></a></nav>
+    <div class="scroll-hint" aria-hidden="true"><i></i>مرّر لاكتشاف الألعاب</div>
+  </div>
+</header>
+
+<main><section class="game g-cat" id="cat" data-game="cat"><div class="bg" aria-hidden="true"><div class="yarn"></div></div><div class="inner"><div class="copy"><span class="count">اللعبة ١ من ٥</span><h2>Cat Hunter</h2><p class="native-name" lang="ar" dir="rtl">القط الصياد</p><p class="tagline">انطلق مع قطّك في مغامرة مليئة بالحركة. طوّر معدّاتك، واجه الأعداء، وتقدّم إلى التحدّي التالي.</p><ul class="feats"><li>حركة</li><li>تطوير</li><li>مغامرة</li></ul><div class="stores"></div><p class="availability">قريبًا · قيد التجربة</p></div><div class="phone"><div class="cat-preview"><img src="assets/cat-icon.png" alt="صورة لعبة القط الصياد" loading="lazy"><b>Cat Hunter</b><span lang="ar" dir="rtl">القط الصياد</span></div></div></div></section><section class="game g-melon" id="watermelon" data-game="watermelon"><div class="bg" aria-hidden="true"></div><div class="inner"><div class="copy"><span class="count">اللعبة ٢ من ٥</span><h2>Bateekh Land</h2><p class="native-name" lang="ar" dir="rtl">بطيخ لاند</p><p class="tagline">أسقط الفواكه الملوّنة وادمجها حتى تصل إلى البطيخة الكبيرة، واستمتع أيضًا بألغاز ترتيب المياه و٢٠٤٨.</p><ul class="feats"><li>دمج الفواكه</li><li>ترتيب المياه</li><li>٢٠٤٨</li></ul><div class="stores"></div></div><div class="phone"><img class="real-screen" src="assets/melon-screen.png" alt="لقطة من لعبة بطيخ لاند" loading="lazy"></div></div></section><section class="game g-block" id="color-block" data-game="block"><div class="bg" aria-hidden="true"><div class="cells"></div></div><div class="inner"><div class="copy"><span class="count">اللعبة ٣ من ٥</span><h2>Block Rush</h2><p class="native-name" lang="ar" dir="rtl">تحدي المكعبات</p><p class="tagline">حرّك المكعبات الملوّنة، وخطّط لكل خطوة، وأوصل كل قطعة إلى المخرج المطابق للونها.</p><ul class="feats"><li>ألغاز تحريك</li><li>مطابقة الألوان</li><li>تحدّيات ذهنية</li></ul><div class="stores"></div></div><div class="phone"><img class="real-screen" src="assets/block-screen.png" alt="لقطة من لعبة تحدي المكعبات" loading="lazy"></div></div></section><section class="game g-line" id="one-line" data-game="line"><div class="bg" aria-hidden="true"></div><div class="inner"><div class="copy"><span class="count">اللعبة ٤ من ٥</span><h2>Shakhbata</h2><p class="native-name" lang="ar" dir="rtl">شخبطة ألغاز: حلها إذا أنت قادر</p><p class="tagline">ارسم طريقك عبر تحدّيات ممتعة. احمِ الكلب الصغير، وحلّ الألغاز البصرية، واختبر أفكارك.</p><ul class="feats"><li>رسم</li><li>ألغاز</li><li>تفكير إبداعي</li></ul><div class="stores"></div></div><div class="phone"><img class="real-screen" src="assets/line-screen.png" alt="لقطة من لعبة شخبطة" loading="lazy"></div></div></section><section class="game g-kitchen" id="kitchen" data-game="kitchen"><div class="bg" aria-hidden="true"></div><div class="inner"><div class="copy"><span class="count">اللعبة ٥ من ٥</span><h2>Laabouna</h2><p class="native-name" lang="ar" dir="rtl">لعبونة</p><p class="tagline">حضّر أطباقًا مرحة في المطبخ، ثم اكتشف التلوين وتركيب الصور والبناء والبستنة والعناية بأصدقاء الحيوانات.</p><ul class="feats"><li>مرح المطبخ</li><li>ست أنشطة</li><li>بالعربية</li></ul><div class="stores"></div></div><div class="phone"><img class="real-screen" src="assets/kitchen-screen.png" alt="لقطة من لعبة لعبونة" loading="lazy"></div></div></section></main>
+
+<nav class="dots" aria-label="أقسام الألعاب"><a href="#cat" aria-label="القط الصياد"></a><a href="#watermelon" aria-label="بطيخ لاند"></a><a href="#color-block" aria-label="تحدي المكعبات"></a><a href="#one-line" aria-label="شخبطة"></a><a href="#kitchen" aria-label="لعبونة"></a></nav>
+
+<footer>
+  <div class="inner">
+    <b>خمس ألعاب. ومتعة تتجدّد.</b>
+    <p>اكتشف عوالم ألعابنا، وحمّل الإصدارات المتاحة من الروابط أعلاه.</p>
+  </div>
+</footer>
+
+<script>
+const LINKS = {"cat": {}, "watermelon": {"play": "https://play.google.com/store/apps/details?id=com.watermelonrebuild.game", "apple": "https://apps.apple.com/app/id6831988119"}, "block": {"apple": "https://apps.apple.com/app/id6837157940", "play": "https://play.google.com/store/apps/details?id=com.bdalmajeed.blockrush"}, "line": {"play": "https://play.google.com/store/apps/details?id=com.abdelmajed.shakhbata", "apple": "https://apps.apple.com/app/id6833477981"}, "kitchen": {"apple": "https://apps.apple.com/app/id6821313401", "play": "https://play.google.com/store/apps/details?id=com.lulustudio.laabouna"}};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const stars=document.querySelector('.stars');for(let i=0;i<60;i++){const s=document.createElement('span');s.style.cssText=`left:${rnd(0,100)}%;top:${rnd(0,100)}%;animation-delay:${rnd(-3,0)}s`;stars.append(s)}
+for(const sec of document.querySelectorAll('.game')){const links=LINKS[sec.dataset.game];for(const [platform,href] of Object.entries(links)){const a=document.createElement('a');a.className='store '+platform;a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',`حمّل لعبة ${sec.querySelector('.native-name').textContent} من ${platform==='apple'?'متجر آبل':'جوجل بلاي'}`);a.innerHTML=`<svg aria-hidden="true"><use href="#i-${platform==='apple'?'apple':'play'}"/></svg><span><small>حمّل الآن من</small><b>${platform==='apple'?'متجر آبل':'جوجل بلاي'}</b></span>`;sec.querySelector('.stores').append(a)}}
+const cells=document.querySelector('.cells');for(let i=0;i<500;i++)cells.append(document.createElement('span'));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const c=cells.children[Math.floor(Math.random()*500)];c.style.backgroundColor=['#ff6b6b','#ffd166','#06d6a0','#4cc9f0'][Math.floor(Math.random()*4)]+'80';setTimeout(()=>c.style.backgroundColor='',1000)},220);
+const dots=[...document.querySelectorAll('.dots a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)dots.forEach(d=>d.classList.toggle('on',d.hash==='#'+e.target.id))}),{threshold:.4});document.querySelectorAll('.game').forEach(s=>io.observe(s));
+
+// Decorative effects follow each game's theme and respect reduced motion.
+for(const [selector,symbols] of [['.g-cat',['🐾','✨']],['.g-melon',['🍉','🍊','🍇']],['.g-kitchen',['🥄','🥕','🍓','🍳']]]){
+ const bg=document.querySelector(selector+' .bg');for(let i=0;i<12;i++){const el=document.createElement('span');el.className='floating-doodle';el.textContent=symbols[i%symbols.length];el.style.cssText=`left:${rnd(3,95)}%;top:${rnd(5,90)}%;--size:${rnd(26,65)}px;--duration:${rnd(9,20)}s;--delay:${rnd(-20,0)}s`;bg.append(el)}
+}
+document.querySelector('.g-line .bg').innerHTML='<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><path class="draw" style="--len:2200;--d:8s" fill="none" stroke="#4f8bff" stroke-width="6" d="M90 150H390V390H210V630H570V270H810"/><path class="draw" style="--len:2000;--d:9s;--dl:-3s" fill="none" stroke="#ff6bd0" stroke-width="6" d="M1110 690H870V450H1050V150H690V510H450"/></svg>';
+</script></body></html>
